@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My Applications')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h1>My Applications</h1>
+  <div class="card" th:if="${#lists.isEmpty(apps)}">No applications yet. <a th:href="@{/student/drives}">Browse drives</a></div>
+  <div class="table-wrap" th:unless="${#lists.isEmpty(apps)}">
+    <table>
+      <tr><th>Company</th><th>Role</th><th>Applied on</th><th>Status</th><th>Remarks</th></tr>
+      <tr th:each="a : ${apps}">
+        <td th:text="${a.drive.company.name}"></td>
+        <td th:text="${a.drive.roleTitle}"></td>
+        <td th:text="${#temporals.format(a.appliedAt, 'dd MMM yyyy')}"></td>
+        <td><span th:class="'badge s-' + ${a.status}" th:text="${a.status}"></span></td>
+        <td th:text="${a.remarks}"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

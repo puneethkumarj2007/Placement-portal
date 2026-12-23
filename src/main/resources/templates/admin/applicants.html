@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Applicants')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h1>Applicants &ndash; <span th:text="${drive.company.name} + ' / ' + ${drive.roleTitle}"></span></h1>
+  <div class="card">
+    <form th:action="@{/admin/drives/{id}/applicants(id=${drive.id})}" method="get" class="row">
+      <div>
+        <label>Search name or USN</label>
+        <input type="text" name="q" th:value="${q}">
+      </div>
+      <div>
+        <label>Status</label>
+        <select name="status">
+          <option value="">All</option>
+          <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s.name() == status}"></option>
+        </select>
+      </div>
+      <div>
+        <button class="btn" type="submit">Filter</button>
+        <a class="btn grey" th:href="@{/admin/drives/{id}/export(id=${drive.id})}">Export CSV</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="card" th:if="${#lists.isEmpty(apps)}" style="margin-top:12px">No applicants found.</div>
+  <div class="table-wrap" th:unless="${#lists.isEmpty(apps)}" style="margin-top:12px">
+    <table>
+      <tr><th>Student</th><th>USN</th><th>Branch</th><th>CGPA</th><th>Backlogs</th><th>Status / remarks</th></tr>
+      <tr th:each="a : ${apps}">
+        <td><span th:text="${a.student.user.name}"></span><br><span class="muted" th:text="${a.student.user.email}"></span></td>
+        <td th:text="${a.student.usn}"></td>
+        <td th:text="${a.student.branch}"></td>
+        <td th:text="${a.student.cgpa}"></td>
+        <td th:text="${a.student.backlogs}"></td>
+        <td>
+          <form th:action="@{/admin/applications/{id}/status(id=${a.id})}" method="post">
+            <select name="status">
+              <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == a.status}"></option>
+            </select>
+            <input type="text" name="remarks" placeholder="Remarks" th:value="${a.remarks}" style="margin-top:6px">
+            <button class="btn small" type="submit" style="margin-top:6px">Update</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

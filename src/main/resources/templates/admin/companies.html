@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Companies')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h1>Companies</h1>
+  <div class="card">
+    <h3 style="margin-top:0" th:text="${company.id == null} ? 'Add company' : 'Edit company'">Add company</h3>
+    <form th:action="@{/admin/companies}" th:object="${company}" method="post">
+      <input type="hidden" th:field="*{id}">
+      <div class="row">
+        <div>
+          <label>Name</label>
+          <input type="text" th:field="*{name}">
+          <div class="err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+        <div><label>Location</label><input type="text" th:field="*{location}"></div>
+        <div><label>Website</label><input type="text" th:field="*{website}"></div>
+      </div>
+      <label>Description</label>
+      <input type="text" th:field="*{description}">
+      <button class="btn" type="submit">Save company</button>
+      <a class="btn grey" th:href="@{/admin/companies}" th:if="${company.id != null}">Cancel</a>
+    </form>
+  </div>
+
+  <h2>All companies</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Name</th><th>Location</th><th>Website</th><th>Actions</th></tr>
+      <tr th:each="c : ${companies}">
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.location}"></td>
+        <td th:text="${c.website}"></td>
+        <td>
+          <a class="btn small" th:href="@{/admin/companies/{id}/edit(id=${c.id})}">Edit</a>
+          <form style="display:inline" th:action="@{/admin/companies/{id}/delete(id=${c.id})}" method="post">
+            <button class="btn small red" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

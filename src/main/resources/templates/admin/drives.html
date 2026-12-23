@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Drives')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h1>Job Drives <a class="btn small" th:href="@{/admin/drives/new}">+ New drive</a></h1>
+  <div class="card" th:if="${#lists.isEmpty(drives)}">No drives yet.</div>
+  <div class="table-wrap" th:unless="${#lists.isEmpty(drives)}">
+    <table>
+      <tr><th>Company</th><th>Role</th><th>Package</th><th>Rules</th><th>Last date</th><th>Status</th><th>Actions</th></tr>
+      <tr th:each="d : ${drives}">
+        <td th:text="${d.company.name}"></td>
+        <td th:text="${d.roleTitle}"></td>
+        <td th:text="${d.packageLpa} + ' LPA'"></td>
+        <td>CGPA &ge; <span th:text="${d.minCgpa}"></span>, backlogs &le; <span th:text="${d.maxBacklogs}"></span><br>
+          <span class="muted" th:text="${d.allowedBranches.isEmpty()} ? 'All branches' : ${#strings.setJoin(d.allowedBranches, ', ')}"></span></td>
+        <td th:text="${#temporals.format(d.lastDate, 'dd MMM yyyy')}"></td>
+        <td><span class="badge" th:classappend="${d.active} ? 'ok' : 'no'" th:text="${d.active} ? 'ACTIVE' : 'CLOSED'"></span></td>
+        <td>
+          <a class="btn small" th:href="@{/admin/drives/{id}/applicants(id=${d.id})}">Applicants</a>
+          <a class="btn small grey" th:href="@{/admin/drives/{id}/edit(id=${d.id})}">Edit</a>
+          <form style="display:inline" th:action="@{/admin/drives/{id}/toggle(id=${d.id})}" method="post">
+            <button class="btn small red" type="submit" th:text="${d.active} ? 'Close' : 'Reopen'">Close</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

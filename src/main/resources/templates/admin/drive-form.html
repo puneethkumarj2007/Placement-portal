@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Drive')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <h1 th:text="${form.id == null} ? 'New job drive' : 'Edit job drive'">Job drive</h1>
+  <div class="card">
+    <form th:action="@{/admin/drives/save}" th:object="${form}" method="post">
+      <input type="hidden" th:field="*{id}">
+      <div class="row">
+        <div>
+          <label>Company</label>
+          <select th:field="*{companyId}">
+            <option value="">-- select --</option>
+            <option th:each="c : ${companies}" th:value="${c.id}" th:text="${c.name}"></option>
+          </select>
+          <div class="err" th:if="${#fields.hasErrors('companyId')}" th:errors="*{companyId}"></div>
+        </div>
+        <div>
+          <label>Role title</label>
+          <input type="text" th:field="*{roleTitle}">
+          <div class="err" th:if="${#fields.hasErrors('roleTitle')}" th:errors="*{roleTitle}"></div>
+        </div>
+        <div>
+          <label>Package (LPA)</label>
+          <input type="number" step="0.01" th:field="*{packageLpa}">
+          <div class="err" th:if="${#fields.hasErrors('packageLpa')}" th:errors="*{packageLpa}"></div>
+        </div>
+      </div>
+      <label>Description</label>
+      <textarea rows="3" th:field="*{description}"></textarea>
+      <div class="row">
+        <div>
+          <label>Minimum CGPA</label>
+          <input type="number" step="0.01" th:field="*{minCgpa}">
+          <div class="err" th:if="${#fields.hasErrors('minCgpa')}" th:errors="*{minCgpa}"></div>
+        </div>
+        <div>
+          <label>Maximum backlogs</label>
+          <input type="number" th:field="*{maxBacklogs}">
+          <div class="err" th:if="${#fields.hasErrors('maxBacklogs')}" th:errors="*{maxBacklogs}"></div>
+        </div>
+        <div>
+          <label>Last date to apply</label>
+          <input type="date" th:field="*{lastDate}">
+          <div class="err" th:if="${#fields.hasErrors('lastDate')}" th:errors="*{lastDate}"></div>
+        </div>
+        <div>
+          <label>Drive date</label>
+          <input type="date" th:field="*{driveDate}">
+          <div class="err" th:if="${#fields.hasErrors('driveDate')}" th:errors="*{driveDate}"></div>
+        </div>
+      </div>
+      <label>Allowed branches <span class="muted">(leave all unchecked to allow every branch)</span></label>
+      <div class="checks">
+        <label th:each="b : ${branches}">
+          <input type="checkbox" th:field="*{allowedBranches}" th:value="${b}"> <span th:text="${b}"></span>
+        </label>
+      </div>
+      <label class="checks"><input type="checkbox" th:field="*{active}"> Drive is active</label>
+      <button class="btn" type="submit">Save drive</button>
+      <a class="btn grey" th:href="@{/admin/drives}">Cancel</a>
+    </form>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

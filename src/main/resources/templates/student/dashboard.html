@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Student Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h1>Welcome, <span th:text="${name}">Student</span></h1>
+
+  <div class="alert error" th:if="${profile == null}">
+    Your profile is incomplete. <a th:href="@{/student/profile}">Complete your profile</a> to see eligible drives and apply.
+  </div>
+
+  <div th:if="${profile != null}">
+    <div class="cards">
+      <div class="card"><div class="stat" th:text="${appCount}">0</div>Applications</div>
+      <div class="card"><div class="stat" th:text="${eligibleCount}">0</div>Eligible drives</div>
+      <div class="card"><div class="stat" th:text="${profile.cgpa}">0</div>CGPA</div>
+    </div>
+
+    <h2>Deadlines in the next 7 days</h2>
+    <div class="card" th:if="${#lists.isEmpty(closing)}">No drives closing soon.</div>
+    <div class="card" th:each="d : ${closing}">
+      <b th:text="${d.company.name}">Company</b> &ndash; <span th:text="${d.roleTitle}">Role</span>
+      <span class="muted">closes <span th:text="${#temporals.format(d.lastDate, 'dd MMM yyyy')}"></span></span>
+    </div>
+
+    <h2>Latest updates</h2>
+    <div class="card" th:if="${#lists.isEmpty(recent)}">You have not applied to any drive yet.
+      <a th:href="@{/student/drives}">Browse drives</a></div>
+    <div class="card" th:each="a : ${recent}">
+      <b th:text="${a.drive.company.name}">Company</b> &ndash; <span th:text="${a.drive.roleTitle}">Role</span>
+      <span th:class="'badge s-' + ${a.status}" th:text="${a.status}">APPLIED</span>
+      <div class="muted" th:if="${a.remarks}" th:text="${a.remarks}"></div>
+    </div>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

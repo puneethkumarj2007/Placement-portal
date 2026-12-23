@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Job Drives')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h1>Job Drives</h1>
+  <div class="alert error" th:if="${!hasProfile}">
+    Please <a th:href="@{/student/profile}">complete your profile</a> to see your eligibility.
+  </div>
+  <div class="card" th:if="${hasProfile and #lists.isEmpty(views)}">No active drives right now.</div>
+
+  <div class="card" th:each="v : ${views}">
+    <h3 style="margin:0">
+      <span th:text="${v.drive.company.name}">Company</span> &ndash; <span th:text="${v.drive.roleTitle}">Role</span>
+      <span class="badge ok" th:if="${v.result.eligible}">ELIGIBLE</span>
+      <span class="badge no" th:unless="${v.result.eligible}">NOT ELIGIBLE</span>
+    </h3>
+    <p class="muted" th:text="${v.drive.description}"></p>
+    <p>
+      Package: <b th:text="${v.drive.packageLpa} + ' LPA'"></b> &middot;
+      Min CGPA: <b th:text="${v.drive.minCgpa}"></b> &middot;
+      Max backlogs: <b th:text="${v.drive.maxBacklogs}"></b><br>
+      Branches:
+      <b th:text="${v.drive.allowedBranches.isEmpty()} ? 'All branches' : ${#strings.setJoin(v.drive.allowedBranches, ', ')}"></b><br>
+      Apply by: <b th:text="${#temporals.format(v.drive.lastDate, 'dd MMM yyyy')}"></b> &middot;
+      Drive date: <b th:text="${#temporals.format(v.drive.driveDate, 'dd MMM yyyy')}"></b>
+    </p>
+    <ul th:unless="${v.result.eligible}">
+      <li class="err" th:each="r : ${v.result.reasons}" th:text="${r}"></li>
+    </ul>
+    <form th:if="${v.result.eligible}" th:action="@{/student/apply/{id}(id=${v.drive.id})}" method="post">
+      <button class="btn small" type="submit">Apply now</button>
+    </form>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

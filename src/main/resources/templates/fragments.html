@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' | Placement Portal'">Placement Portal</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="nav" th:fragment="nav">
+  <a class="brand" th:href="@{/}">🎓 Placement Portal</a>
+  <div sec:authorize="hasRole('ADMIN')">
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <a th:href="@{/admin/companies}">Companies</a>
+    <a th:href="@{/admin/drives}">Drives</a>
+  </div>
+  <div sec:authorize="hasRole('STUDENT')">
+    <a th:href="@{/student/dashboard}">Dashboard</a>
+    <a th:href="@{/student/profile}">Profile</a>
+    <a th:href="@{/student/drives}">Drives</a>
+    <a th:href="@{/student/applications}">My Applications</a>
+  </div>
+  <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+    <button class="link-btn" type="submit">Logout</button>
+  </form>
+</nav>
+<div th:fragment="messages">
+  <div class="alert success" th:if="${success}" th:text="${success}"></div>
+  <div class="alert error" th:if="${error}" th:text="${error}"></div>
+</div>
+<footer th:fragment="footer">Placement Portal &middot; College Project</footer>
+</body>
+</html>

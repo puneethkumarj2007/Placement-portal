@@ -1,0 +1,39 @@
+# Build output
+target/
+
+# Local H2 database files
+data/
+*.mv.db
+*.trace.db
+
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+secrets.properties
+application-local.properties
+application-prod.properties
+
+# Logs
+*.log
+logs/
+
+# IDE & editor files
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+.sts4/
+
+# Tooling / modernization runtime files
+.github/modernize/
+
+# OS files
+.DS_Store
+Thumbs.db

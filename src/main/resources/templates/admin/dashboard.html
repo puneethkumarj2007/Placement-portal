@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h1>Admin Dashboard</h1>
+  <div class="cards">
+    <div class="card"><div class="stat" th:text="${totalStudents}">0</div>Students</div>
+    <div class="card"><div class="stat" th:text="${totalDrives}">0</div>Drives</div>
+    <div class="card"><div class="stat" th:text="${totalApplications}">0</div>Applications</div>
+    <div class="card"><div class="stat" th:text="${placedCount}">0</div>Students placed</div>
+    <div class="card"><div class="stat" th:text="${placementPct} + '%'">0%</div>Placement rate</div>
+  </div>
+
+  <h2>Branch-wise placement</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Branch</th><th>Students</th><th>Placed</th><th style="width:40%">Placement</th></tr>
+      <tr th:each="e : ${branchStats}">
+        <td th:text="${e.key}"></td>
+        <td th:text="${e.value[0]}"></td>
+        <td th:text="${e.value[1]}"></td>
+        <td><div class="bar"><span th:style="'width:' + (${e.value[0]} == 0 ? 0 : ${e.value[1]} * 100 / ${e.value[0]}) + '%'"></span></div></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>Upcoming deadlines</h2>
+  <div class="card" th:if="${#lists.isEmpty(upcoming)}">No active drives.</div>
+  <div class="card" th:each="d : ${upcoming}">
+    <b th:text="${d.company.name}"></b> &ndash; <span th:text="${d.roleTitle}"></span>
+    <span class="muted">apply by <span th:text="${#temporals.format(d.lastDate, 'dd MMM yyyy')}"></span></span>
+    <a th:href="@{/admin/drives/{id}/applicants(id=${d.id})}">View applicants</a>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
